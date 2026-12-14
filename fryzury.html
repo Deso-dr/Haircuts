@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DESOHAIRCUTS // CYBER-CUTS 2077</title>
+  <title>DESOHAIRCUTS // ODBLOKOWANE FRYZURY & SKILLE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
@@ -27,11 +27,12 @@
       padding: 0;
       background-color: var(--bg-void);
       background-image:
-        linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
-        radial-gradient(circle at 85% 12%, rgba(255, 42, 109, 0.14), transparent 35%),
-        radial-gradient(circle at 12% 35%, rgba(0, 240, 255, 0.12), transparent 40%);
-      background-size: 38px 38px, 38px 38px, 100% 100%, 100% 100%;
+        linear-gradient(rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 82% 10%, rgba(255, 42, 109, 0.17), transparent 36%),
+        radial-gradient(circle at 14% 38%, rgba(0, 240, 255, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(252, 238, 9, 0.07), transparent 45%);
+      background-size: 38px 38px, 38px 38px, 100% 100%, 100% 100%, 100% 100%;
       color: var(--text-main);
       font-family: 'Rajdhani', Arial, Helvetica, sans-serif;
       font-size: 16px;
@@ -39,6 +40,7 @@
       overflow-x: hidden;
     }
 
+    /* Linie skanowania CRT */
     body::after {
       content: "";
       position: fixed;
@@ -48,408 +50,47 @@
         to bottom,
         rgba(255, 255, 255, 0) 0px,
         rgba(255, 255, 255, 0) 3px,
-        rgba(0, 0, 0, 0.22) 4px
+        rgba(0, 0, 0, 0.24) 4px
       );
       z-index: 900;
     }
 
+    /* Animacje */
+    @keyframes cardRise {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes barScan {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(260%); }
+    }
+
+    @keyframes glitchSkew {
+      0%, 92%, 100% {
+        transform: skewX(0deg);
+        text-shadow: 0 0 14px rgba(252, 238, 9, 0.35), 2px 0 rgba(255, 42, 109, 0.35);
+      }
+      94% {
+        transform: skewX(-6deg);
+        text-shadow: -3px 0 var(--cp-cyan), 3px 0 var(--cp-pink);
+      }
+      96% {
+        transform: skewX(5deg);
+        text-shadow: 3px 0 var(--cp-cyan), -3px 0 var(--cp-pink);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 16px rgba(0, 240, 255, 0.22); }
+      50% { box-shadow: 0 0 26px rgba(0, 240, 255, 0.42), 0 0 12px rgba(252, 238, 9, 0.2); }
+    }
+
     header {
-      background: rgba(8, 11, 20, 0.94);
-      padding: 14px 24px;
-      border-bottom: 2px solid var(--cp-yellow);
-      box-shadow: 0 4px 24px rgba(252, 238, 9, 0.15);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(8px);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-main);
-    }
-
-    .icon-box {
-      width: 36px;
-      height: 36px;
-      background: var(--cp-yellow);
-      color: #05060b;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
-    }
-
-    .logo {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 19px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      text-shadow: 2px 0 var(--cp-pink), -2px 0 var(--cp-cyan);
-    }
-    .logo span { color: var(--cp-yellow); }
-
-    nav a {
-      color: var(--text-main);
-      text-decoration: none;
-      margin-left: 18px;
-      font-weight: 700;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: color 0.15s, text-shadow 0.15s;
-    }
-    nav a:hover {
-      color: var(--cp-cyan);
-      text-shadow: 0 0 10px var(--cp-cyan);
-    }
-
-    .container { max-width: 1060px; margin: 0 auto; padding: 28px 20px; }
-
-    @keyframes cyberPulse {
-      0%, 100% {
-        box-shadow:
-          0 0 10px rgba(0, 240, 255, 0.7),
-          0 0 24px rgba(255, 42, 109, 0.45);
-        border-color: var(--cp-cyan);
-      }
-      50% {
-        box-shadow:
-          0 0 16px rgba(252, 238, 9, 0.85),
-          0 0 32px rgba(0, 240, 255, 0.65);
-        border-color: var(--cp-yellow);
-      }
-    }
-
-    @keyframes dotBlink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.8); }
-    }
-
-    .barber-strip {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-hud);
-      border-left: 4px solid var(--cp-cyan);
-      padding: 18px 22px;
-      margin-bottom: 26px;
-      position: relative;
-      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
-    }
-
-    .avatar-neon {
-      width: 98px;
-      height: 98px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 3px solid var(--cp-cyan);
-      background: #0b0e18;
-      flex-shrink: 0;
-      animation: cyberPulse 3s ease-in-out infinite;
-    }
-    .avatar-neon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-    }
-
-    .barber-meta { flex: 1 1 240px; }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      padding: 4px 12px;
-      margin-bottom: 8px;
-      clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
-    }
-    .status-badge.is-online {
-      color: #05060b;
-      background: var(--cp-cyan);
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.5);
-    }
-    .status-badge.is-online .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #05060b;
-      animation: dotBlink 1.4s ease-in-out infinite;
-    }
-    .status-badge.is-offline {
-      color: var(--cp-pink);
-      background: rgba(255, 42, 109, 0.14);
-      border: 1px solid var(--cp-pink);
-    }
-    .status-badge.is-offline .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--cp-pink);
-    }
-
-    .barber-name {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      margin: 0 0 4px 0;
-      color: var(--cp-yellow);
-    }
-    .barber-sub {
-      margin: 0;
-      color: var(--text-dim);
-      font-size: 15px;
-      font-weight: 600;
-    }
-    .last-seen {
-      color: var(--cp-cyan);
-      font-weight: 700;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #0b0e18 0%, #12172b 100%);
-      border: 1px solid rgba(252, 238, 9, 0.35);
-      border-left: 5px solid var(--cp-yellow);
-      padding: 28px;
-      margin-bottom: 34px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 26px;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
-    }
-
-    .hero-text { flex: 1 1 320px; }
-
-    .pill {
-      display: inline-block;
-      background: rgba(255, 42, 109, 0.16);
-      border: 1px solid var(--cp-pink);
-      color: var(--cp-pink);
-      font-family: 'Orbitron', sans-serif;
-      padding: 4px 12px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      font-family: 'Orbitron', sans-serif;
-      margin: 0 0 14px 0;
-      font-size: 30px;
-      line-height: 1.2;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    h1 span {
-      color: var(--cp-yellow);
-      text-shadow: 0 0 16px rgba(252, 238, 9, 0.45);
-    }
-
-    .hero-photo {
-      flex: 1 1 280px;
-      max-width: 350px;
-      background: var(--bg-card);
-      border: 2px solid var(--cp-cyan);
-      box-shadow: 0 0 22px rgba(0, 240, 255, 0.22);
-      overflow: hidden;
-      text-decoration: none;
-      color: var(--text-main);
-      display: block;
-      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .hero-photo:hover {
-      transform: translateY(-2px);
-      border-color: var(--cp-yellow);
-    }
-    .hero-photo img {
-      width: 100%;
-      height: 290px;
-      object-fit: cover;
-      display: block;
-      background: linear-gradient(145deg, #101524, #05060b);
-    }
-    .photo-caption {
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
-      letter-spacing: 1px;
-      background: var(--cp-yellow);
-      color: #05060b;
-      font-weight: 900;
-    }
-
-    .sec-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 0 0 16px 0;
-    }
-    h2 {
-      font-family: 'Orbitron', sans-serif;
-      color: var(--cp-cyan);
-      margin: 0;
-      font-size: 20px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      text-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
-    }
-
-    .btn {
-      display: inline-block;
-      margin-top: 12px;
-      margin-right: 10px;
-      background: rgba(0, 240, 255, 0.1);
-      color: var(--cp-cyan);
-      border: 1px solid var(--cp-cyan);
-      padding: 11px 20px;
-      text-decoration: none;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      cursor: pointer;
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-      transition: all 0.15s;
-    }
-    .btn:hover:not(:disabled) {
-      background: var(--cp-cyan);
-      color: #05060b;
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.55);
-    }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-primary {
-      background: var(--cp-yellow);
-      border-color: var(--cp-yellow);
-      color: #05060b;
-      box-shadow: 0 0 16px rgba(252, 238, 9, 0.35);
-    }
-    .btn-primary:hover:not(:disabled) {
-      background: var(--cp-pink);
-      border-color: var(--cp-pink);
-      color: #ffffff;
-      box-shadow: 0 0 22px rgba(255, 42, 109, 0.65);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      border-color: var(--cp-pink);
-      color: var(--cp-pink);
-    }
-    .btn-ghost:hover:not(:disabled) {
-      background: var(--cp-pink);
-      color: #ffffff;
-      box-shadow: 0 0 18px rgba(255, 42, 109, 0.5);
-    }
-
-    .grid { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 34px; }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-hud);
-      border-top: 2px solid var(--cp-cyan);
-      padding: 20px;
-      flex: 1 1 260px;
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-    }
-
-    .highlight {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--cp-yellow);
-      margin: 8px 0;
-      letter-spacing: 0.5px;
-    }
-
-    .hours-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
-      font-size: 16px;
-    }
-    .hours-row:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 5, 10, 0.88);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 999;
-    }
-    .modal-backdrop.is-open { display: flex; }
-
-    .modal-box {
-      width: 100%;
-      max-width: 460px;
-      background: #0b0e18;
-      border: 2px solid var(--cp-yellow);
-      padding: 24px;
-      box-shadow: 0 0 40px rgba(252, 238, 9, 0.25), 0 0 20px rgba(0, 240, 255, 0.2);
-      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      border-bottom: 1px solid rgba(252, 238, 9, 0.25);
-      padding-bottom: 10px;
-    }
-    .modal-header h3 {
-      font-family: 'Orbitron', sans-serif;
-      margin: 0;
-      color: var(--cp-yellow);
-      font-size: 17px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-    .modal-close {
-      background: #101524;
-      color: var(--cp-pink);
-      border: 1px solid var(--cp-pink);
-      width: 32px;
-      height: 32px;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .modal-close:hover { background: var(--cp-pink); color: #ffffff; }
-
-    .field-group { margin-bottom: 14px; }
-    .field-label {
+      background: rgba(8

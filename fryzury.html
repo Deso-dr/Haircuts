@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DESOHAIRCUTS // ODBLOKOWANE FRYZURY</title>
+  <title>DESOHAIRCUTS // ODBLOKOWANE FRYZURY & SKILLE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
@@ -267,7 +267,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 36px;
     }
 
     .card {
@@ -301,6 +301,81 @@
       margin: 0;
       color: var(--text-dim);
       font-size: 15px;
+    }
+
+    /* Sekcja umiejętności (Skill Tree / RPG Stats) */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .skill-card {
+      background: var(--bg-panel);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-left: 4px solid var(--cp-cyan);
+      padding: 18px 20px;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .skill-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .skill-lvl {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 8px;
+      background: rgba(252, 238, 9, 0.14);
+      border: 1px solid var(--cp-yellow);
+      color: var(--cp-yellow);
+      white-space: nowrap;
+    }
+
+    .skill-desc {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cp-cyan);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #060811;
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      padding: 1px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cp-cyan), var(--cp-yellow));
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.65);
     }
 
     .btn {
@@ -386,7 +461,7 @@
     <div class="page-head">
       <div class="pill">// SKILL_TREE • DZIENNIK PROGRESU</div>
       <h1>Odblokowane fryzury</h1>
-      <p style="margin:0;color:var(--text-dim);">Uczciwy dziennik nauki. Każda odblokowana fryzura to kolejny krok na fotelu – i gotowy pretekst do wrzucenia progresu na Instagrama.</p>
+      <p style="margin:0;color:var(--text-dim);">Uczciwy dziennik nauki. Każda odblokowana fryzura i rozwijana umiejętność to kolejny krok na fotelu – i gotowy materiał do wrzucenia progresu na Instagrama.</p>
     </div>
 
     <div class="sec-title">
@@ -423,99 +498,28 @@
     <div class="sec-title">
       <span class="icon-box" aria-hidden="true">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#05060b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7"/>
-          <rect x="14" y="3" width="7" height="7"/>
-          <rect x="14" y="14" width="7" height="7"/>
-          <rect x="3" y="14" width="7" height="7"/>
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
         </svg>
       </span>
-      <h2>// Wszystkie fryzury – status i daty</h2>
+      <h2>// Umiejętności & statystyki (LVL / %)</h2>
     </div>
 
-    <div class="grid">
-      <div class="card is-unlocked">
-        <div class="meta-row">
-          <span class="tag-unlocked">ODBLOKOWANA</span>
-          <span class="date-label">2026</span>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-top">
+          <div class="skill-name">Konsultacja z klientem</div>
+          <span class="skill-lvl">LVL 03</span>
         </div>
-        <div class="card-title">Buzz Cut</div>
-        <p>Klasyczne krótkie cięcie maszynką z czystym konturem.</p>
+        <p class="skill-desc">Wywiad przed cięciem, doprecyzowanie długości oraz dopasowanie fryzury do stylu życia i codziennego układania.</p>
+        <div class="progress-meta">
+          <span>POSTĘP OPANOWANIA</span>
+          <span>65%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: 65%;"></div>
+        </div>
       </div>
 
-      <div class="card is-unlocked">
-        <div class="meta-row">
-          <span class="tag-unlocked">ODBLOKOWANA</span>
-          <span class="date-label">2026</span>
-        </div>
-        <div class="card-title">Taper Fade</div>
-        <p>Cieniowanie przy skroniach i karku – do dalszego szlifowania czystości.</p>
-      </div>
-
-      <div class="card is-locked">
-        <div class="meta-row">
-          <span class="tag-progress">W TRAKCIE NAUKI</span>
-          <span class="date-label">W DRODZE</span>
-        </div>
-        <div class="card-title">Low / Mid Fade</div>
-        <p>Ćwiczę płynność przejścia i kontrolę cieniowania.</p>
-      </div>
-
-      <div class="card is-locked">
-        <div class="meta-row">
-          <span class="tag-progress">W TRAKCIE NAUKI</span>
-          <span class="date-label">W DRODZE</span>
-        </div>
-        <div class="card-title">Skin Fade</div>
-        <p>Cieniowanie do zera – szlifuję przejścia bez widocznych linii.</p>
-      </div>
-
-      <div class="card is-locked">
-        <div class="meta-row">
-          <span class="tag-progress">W TRAKCIE NAUKI</span>
-          <span class="date-label">W DRODZE</span>
-        </div>
-        <div class="card-title">Textured Crop</div>
-        <p>Praca nad teksturą góry i spójnym ułożeniem z bokami.</p>
-      </div>
-
-      <div class="card is-locked">
-        <div class="meta-row">
-          <span class="tag-progress">W TRAKCIE NAUKI</span>
-          <span class="date-label">W DRODZE</span>
-        </div>
-        <div class="card-title">Klasyczne nożyczki + bok</div>
-        <p>Rozwijam precyzję pracy nożyczkami i wyczucie długości.</p>
-      </div>
-    </div>
-
-    <a class="btn" href="index.html">&larr; Wróć na stronę główną</a>
-  </div>
-
-  <footer>
-    DESOHAIRCUTS // Uczciwy progres i postępy na IG • <a href="index.html">Strona główna</a> • <a href="wiedza.html">Wiedza</a>
-  </footer>
-
-  <script>
-    (function () {
-      var copyBtn = document.getElementById("copyIgBtn");
-      var draftEl = document.getElementById("igDraftText");
-      var noteEl = document.getElementById("copyNote");
-
-      if (copyBtn && draftEl) {
-        copyBtn.addEventListener("click", function () {
-          var text = draftEl.textContent.trim();
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              noteEl.textContent = "Skopiowano opis do schowka.";
-            }).catch(function () {
-              noteEl.textContent = "Zaznacz i skopiuj ręcznie.";
-            });
-          } else {
-            noteEl.textContent = "Zaznacz i skopiuj ręcznie.";
-          }
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
+      <div class="skill-card">
+        <div class="skill-top">
+          <div class="skill-name">Kształty głowy i
